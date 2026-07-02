@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Dashboard</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <button onclick="logout()">Logout</button>
+    </nav>
+</header>
+
+<div class="container">
+
+<h2>Create New Blog</h2>
+
+<input type="text" id="title" placeholder="Blog Title">
+
+<textarea id="content" rows="8" placeholder="Write your blog..."></textarea>
+
+<button onclick="publishBlog()">Publish Blog</button>
+
+</div>
+
+<script>
+
+let user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+if(!user){
+    alert("Please Login First");
+    window.location.href="login.html";
+}
+
+function publishBlog(){
+
+    let title=document.getElementById("title").value;
+    let content=document.getElementById("content").value;
+
+    if(title=="" || content==""){
+        alert("Please fill all fields");
+        return;
+    }
+
+    let blogs=JSON.parse(localStorage.getItem("blogs"))||[];
+
+    blogs.push({
+        title:title,
+        content:content,
+        author:user.name,
+        likes:0,
+        comments:[]
+    });
+
+    localStorage.setItem("blogs",JSON.stringify(blogs));
+
+    alert("Blog Published Successfully!");
+
+    window.location.href="index.html";
+}
+
+function logout(){
+
+    localStorage.removeItem("loggedInUser");
+
+    alert("Logged Out Successfully");
+
+    window.location.href="login.html";
+}
+
+</script>
+
+</body>
+</html>

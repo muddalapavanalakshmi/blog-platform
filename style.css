@@ -1,0 +1,148 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    color:#333;
+}
+
+header{
+    background:#007bff;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h1{
+    font-size:28px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    text-decoration:underline;
+}
+
+.hero{
+    text-align:center;
+    padding:50px 20px;
+    background:white;
+}
+
+.hero h2{
+    font-size:40px;
+    color:#007bff;
+}
+
+.hero p{
+    margin-top:10px;
+    font-size:18px;
+}
+
+.search-box{
+    text-align:center;
+    margin:30px;
+}
+
+.search-box input{
+    width:60%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:16px;
+}
+
+#blogContainer{
+    width:80%;
+    margin:20px auto;
+}
+
+.blog{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.2);
+}
+
+.blog h2{
+    color:#007bff;
+    margin-bottom:10px;
+}
+
+.blog p{
+    margin-bottom:15px;
+}
+
+button{
+    padding:10px 18px;
+    border:none;
+    background:#007bff;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    margin:5px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.comment-box{
+    margin-top:15px;
+}
+
+.comment-box input{
+    width:70%;
+    padding:10px;
+}
+
+.comment{
+    background:#eee;
+    padding:8px;
+    margin-top:8px;
+    border-radius:5px;
+}
+
+footer{
+    text-align:center;
+    background:#007bff;
+    color:white;
+    padding:15px;
+    margin-top:40px;
+}
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+}
+
+nav{
+    margin-top:10px;
+}
+
+.search-box input{
+    width:90%;
+}
+
+#blogContainer{
+    width:95%;
+}
+
+.hero h2{
+    font-size:28px;
+}
+
+}
